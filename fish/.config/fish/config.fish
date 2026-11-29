@@ -13,7 +13,8 @@ set -gx QT_QPA_PLATFORMTHEME qt5ct
 function sway --description 'Start sway with its log in ~/.local/state/sway.log'
     set -l log $HOME/.local/state/sway.log
     test -f $log; and mv $log $log.old
-    command sway --verbose $argv 2>$log
+    # Legacy (non-atomic) DRM API: atomic commits to DP-1 kept failing with EBUSY and the display froze (2026-11-29)
+    WLR_DRM_NO_ATOMIC=1 command sway --verbose $argv 2>$log
 end
 
 if status is-interactive

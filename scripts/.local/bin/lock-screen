@@ -12,11 +12,11 @@ pointers disabled
 swaylock -f || { pointers enabled; exit 1; }
 (
     swayidle -w \
-        timeout 15 'swaymsg "output * dpms off"' \
-        resume 'swaymsg "output * dpms on"' &
+        timeout 15 'swaymsg "output * power off"' \
+        resume 'swaymsg "output * power on"' &
     idle=$!
     while pgrep -x swaylock > /dev/null; do sleep 1; done
     kill "$idle"
     pointers enabled
-    swaymsg "output * dpms on" > /dev/null
+    swaymsg "output * power on" > /dev/null
 ) > /dev/null 2>&1 &
